@@ -1,6 +1,4 @@
 import { motion } from "framer-motion";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -33,23 +31,22 @@ export const Hero = () => {
           animate="animate"
         >
           <motion.div className="hero-badge">
-            <span> 👋 Hello, I'm </span>
+            <span> 👋 Hello, I&#39;m </span>
           </motion.div>
           <motion.h1
-            className="glitch"
-            variants={fadeInUp}
-            whileHover={{ scale: 1.02 }}
-          >
-            PedroTech
+  className="glitch"
+  variants={fadeInUp}
+  whileHover={{ scale: 0.8 }}
+>
+  Adaobi Anizoba
+</motion.h1>
+
+          <motion.h1 className="hero-subtitle" variants={fadeInUp}>
+            Creative Software Developer
           </motion.h1>
-          <motion.h2 className="hero-subtitle" variants={fadeInUp}>
-            {" "}
-            Creative Developer & Designer
-          </motion.h2>
           <motion.p className="hero-description" variants={fadeInUp}>
-            I craft beautiful digital experiences that combine stunning design
-            with powerful functionality. Specializing in modern web applications
-            and interactive user interfaces.
+            {/* <motion.strong>About Me</motion.strong> */}
+             with a frontend focus, building with React, Next.js, and NestJS while also working on scalable backends in Node.js, Express, and MongoDB. My toolkit includes TypeScript, Tailwind CSS, Redux, Docker, Git, Jest, and Kubernetes, which I use to create clean, reliable, and maintainable applications. I love crafting responsive interfaces backed by solid APIs. Outside of coding, I’m exploring 3D animation in Blender, learning (sometimes clumsily) how to bring ideas to life.
           </motion.p>
 
           <motion.div className="cta-buttons" variants={staggerContainer}>
@@ -59,7 +56,6 @@ export const Hero = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              {" "}
               View My Work
             </motion.a>
             <motion.a
@@ -73,13 +69,13 @@ export const Hero = () => {
           </motion.div>
           <motion.div className="social-links" variants={staggerContainer}>
             <motion.a href="https://github.com" target="_blank">
-              <i className="fab fa-github"> </i>
+              <i className="fab fa-github"></i>
             </motion.a>
             <motion.a href="https://linkedin.com" target="_blank">
-              <i className="fab fa-linkedin"> </i>
+              <i className="fab fa-linkedin"></i>
             </motion.a>
             <motion.a href="https://twitter.com" target="_blank">
-              <i className="fab fa-twitter"> </i>
+              <i className="fab fa-twitter"></i>
             </motion.a>
           </motion.div>
         </motion.div>
@@ -90,54 +86,32 @@ export const Hero = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
         >
+          {/* Static Code Block without SyntaxHighlighter */}
           <div className="code-display">
-            <SyntaxHighlighter
-              language="typescript"
-              customStyle={{
-                margin: 0,
-                padding: "2rem",
-                height: "100%",
-                borderRadius: "20px",
-                background: "rgba(30, 41, 59, 0.8)",
-                backdropFilter: "blur(10px)",
-                marginBottom: 50,
-              }}
-              style={vscDarkPlus}
-            >
-              {`const aboutMe: DeveloperProfile = {
-  codename: "PedroTech",
-  origin: "🌍 Somewhere between a coffee shop and a terminal",
-  role: "Fullstack Web Sorcerer",
-  stack: {
-    languages: ["JavaScript", "TypeScript", "SQL"],
-    frameworks: ["React", "Next.js", "TailwindCSS", "Supabase"],
-  },
-  traits: [
-    "pixel-perfectionist",
-    "API whisperer",
-    "dark mode advocate",
-    "terminal aesthetic enthusiast",
-  ],
-  missionStatement:
-    "Turning ideas into interfaces and bugs into feature",
-  availability: "Available for hire",
-};`}
-            </SyntaxHighlighter>
+<pre
+  style={{
+    margin: 0,
+    padding: "2rem",
+    borderRadius: "20px",
+    background: "rgba(30, 41, 59, 0.8)",
+    backdropFilter: "blur(10px)",
+    marginBottom: 50,
+    color: "#d4d4d4",
+    fontSize: "0.9rem",
+    whiteSpace: "pre-wrap",   // ✅ allow wrapping
+    wordBreak: "break-word",  // ✅ break long lines
+    overflow: "visible",      // ✅ no scrollbars
+    height: "auto",           // ✅ auto-resize for content
+  }}
+>
+              <code>
+                
+
+              </code>
+            </pre>
           </div>
 
-          <motion.div
-            className="floating-card"
-            animate={{ y: [0, -10, 0], rotate: [0, 2, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <div className="card-content">
-              <span className="card-icon"> 💻 </span>
-              <span className="card-text">
-                {" "}
-                Currently working on something awesome!
-              </span>
-            </div>
-          </motion.div>
+       
         </motion.div>
       </div>
     </motion.section>
